@@ -1,0 +1,9 @@
+name: CI
+on: [push, workflow_dispatch]
+
+jobs:
+  infos:
+    runs-on: ubuntu-latest
+    steps:
+      - run: date
+      - run: ls -la

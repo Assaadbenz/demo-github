@@ -2,9 +2,18 @@ name: CI
 on: [push, workflow_dispatch]
 
 jobs:
-  infos:
+  recette:
     runs-on: ubuntu-latest
+    environment: recette
     steps:
-      - uses: actions/checkout@v4
-      - run: date
-      - run: ls -la
+      - run: echo "Deploiement en recette"
+
+  production:
+    needs: recette
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - run: echo "Deploiement en production"
